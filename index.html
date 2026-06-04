@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no">
+
+    <title>monblanproject</title>
+    <link rel="icon" href="favicon.png" />
+
+    <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <header class="header">
+        <div class="container">
+          <div class="header__wrapper">
+            <a href="./" class="header__logo">
+              <img src="./images/logo.webp" alt="monblanproject">
+            </a>
+            <div class="header__info">
+              <div class="profile__header">
+                <span class="profile__header-name">monblanproject</span>
+                <button class="profile__header-btn" type="button">Start on 17-02-2016</button>
+              </div>
+              <ul class="profile__stats">
+                <li class="profile__stats_item">
+                  <span class="profile__stats_count" id="statsPosts">870</span>
+                  <span class="profile__stats_label">posts</span>
+                </li>
+                <li class="profile__stats_item">
+                  <span class="profile__stats_count"  id="statsFollowers">11,787</span>
+                  <span class="profile__stats_label">followers</span>
+                </li>
+                <li class="profile__stats_item">
+                  <span class="profile__stats_count"  id="statsFollowing">112</span>
+                  <span class="profile__stats_label">following</span>
+                </li>
+              </ul>
+              <div class="date-filter">
+                <span class="date-filter__label">Date</span>
+
+                <div class="fp-wrap" id="wrap-from">
+                  <input id="dp-from" class="flatpickr-input" type="text" placeholder="from" readonly>
+                  <button class="fp-clear" id="clear-from" title="Очистити">×</button>
+                  <span class="fp-divider"></span>
+                  <button class="fp-icon" id="icon-from" title="Відкрити календар">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="2.5" width="12" height="10.5" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                      <path d="M1 5.5H13" stroke="currentColor" stroke-width="1.2"/>
+                      <path d="M4 1V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                      <path d="M10 1V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                      <rect x="3" y="7.5" width="2" height="2" rx="0.3" fill="currentColor"/>
+                      <rect x="6.5" y="7.5" width="2" height="2" rx="0.3" fill="currentColor"/>
+                      <rect x="10" y="7.5" width="1" height="2" rx="0.3" fill="currentColor"/>
+                      <rect x="3" y="10.5" width="2" height="1" rx="0.3" fill="currentColor"/>
+                      <rect x="6.5" y="10.5" width="2" height="1" rx="0.3" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="fp-wrap" id="wrap-to">
+                  <input id="dp-to" class="flatpickr-input" type="text" placeholder="to" readonly>
+                  <button class="fp-clear" id="clear-to" title="Очистити">×</button>
+                  <span class="fp-divider"></span>
+                  <button class="fp-icon" id="icon-to" title="Відкрити календар">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="2.5" width="12" height="10.5" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                      <path d="M1 5.5H13" stroke="currentColor" stroke-width="1.2"/>
+                      <path d="M4 1V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                      <path d="M10 1V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                      <rect x="3" y="7.5" width="2" height="2" rx="0.3" fill="currentColor"/>
+                      <rect x="6.5" y="7.5" width="2" height="2" rx="0.3" fill="currentColor"/>
+                      <rect x="10" y="7.5" width="1" height="2" rx="0.3" fill="currentColor"/>
+                      <rect x="3" y="10.5" width="2" height="1" rx="0.3" fill="currentColor"/>
+                      <rect x="6.5" y="10.5" width="2" height="1" rx="0.3" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="view-toggle">
+          <div class="container">
+            <div class="view-toggle__wrapper">
+              <button class="view-toggle__btn" id="btnGrid">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="16" width="6" height="6" fill=""/>
+                  <rect x="16" y="16" width="6" height="6" fill=""/>
+                  <rect width="6" height="6" fill=""/>
+                  <rect x="8" width="6" height="6" fill=""/>
+                  <rect x="16" width="6" height="6" fill=""/>
+                  <rect y="8" width="6" height="6" fill=""/>
+                  <rect y="16" width="6" height="6" fill=""/>
+                  <rect x="8" y="8" width="6" height="6" fill=""/>
+                  <rect x="16" y="8" width="6" height="6" fill=""/>
+                </svg>
+              </button>
+              <button class="view-toggle__btn view-toggle__btn--active" id="btnList">
+                <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="6" height="6" fill=""/>
+                  <rect y="8" width="6" height="6" fill=""/>
+                  <rect y="16" width="6" height="6" fill=""/>
+                  <rect x="9" y="10" width="15" height="2" fill=""/>
+                  <rect x="9" y="18" width="15" height="2" fill=""/>
+                  <rect x="9" y="2" width="15" height="2" fill=""/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="posts-section">
+          <div class="container">
+            <div class="posts" id="posts">
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/1.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/2.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/3.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/4.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/5.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/6.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/7.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/8.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__img">
+                  <img src="./images/cards/9.webp" alt="">
+                </div>
+                <div class="card__info">
+                  <div class="card__info_item card__info_today">
+                    <h4>Today</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>128</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_day">
+                    <h4>9-08-2016</h4>
+                    <div class="card__info_nums">
+                      <div class="card__info_likes">
+                        <img src="./images/icons/heartl.svg" alt="Like">
+                        <span>67</span>
+                      </div>
+                      <div class="card__info_comments">
+                        <img src="./images/icons/comment.svg" alt="Comment">
+                        <span>22</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__info_item card__info_upload">
+                    <h4>Image upload</h4>
+                    <span>11-04-2016</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="load-more">
+              <button class="load-more__btn">
+                LOAD MORE
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="./js/date-filter.js"></script>
+    <script src="./js/posts.js"></script>
+  </body>
+</html>
